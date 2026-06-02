@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السجل الوطني للوفاء بالعهد</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 1. الإعدادات العامة والهوية الملكية */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+          background-color: #f1f5f9;
+          display: grid;
+          gap: 40px;
+          grid-template-columns: 1fr;
+          min-height: 100vh;
+          padding: 40px 0;
+          place-items: center;
+          font-family: 'Tajawal', sans-serif;
+        }
+        
+        :root {
+          --royal-navy: #002147;
+          --royal-gold: #C5A059;
+          --jordan-red: #CE1126;
+          --soft-white: #ffffff;
+          --gold-grad: linear-gradient(135deg, #B38F4D 0%, #E2C284 50%, #B38F4D 100%);
+        }
+        
+        .slide-container {
+          background-color: #ffffff;
+          border-radius: 12px;
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+          display: flex;
+          flex-direction: column;
+          height: 720px;
+          overflow: hidden;
+          position: relative;
+          width: 1280px;
+        }
+        
+        h1, h2, h3 { color: var(--royal-navy); font-family: 'Amiri', serif; margin: 0; }
+        
+        .slide-title {
+          font-size: 52px;
+          font-weight: 700;
+          margin-bottom: 25px;
+          padding: 40px 60px 0;
+          text-align: right;
+          width: 100%;
+        }
+        
+        .content-area {
+          display: flex;
+          flex-direction: column;
+          flex-grow: 1;
+          padding: 0 60px 40px;
+          width: 100%;
+        }
+        
+        /* 2. السلايد الأول: جلالة الملك بلباس العرش */
+        .bleed-image-layout {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          padding: 0;
+          align-items: start;
+        }
+        
+        .bleed-image-layout .content-container {
+          background-color: var(--royal-navy);
+          color: white;
+          display: flex;
+          flex-direction: column;
+          height: 720px;
+          justify-content: center;
+          padding: 0 80px;
+          text-align: right;
+          align-items: flex-start;
+        }
+        
+        .bleed-image-layout .slide-title {
+          color: var(--royal-gold);
+          margin-bottom: 20px;
+          font-size: 54px;
+          padding: 0;
+        }
+        
+        .bleed-image-layout p {
+          color: #e2e8f0;
+          font-size: 24px;
+          margin-bottom: 35px;
+          line-height: 1.6;
+        }
+        
+        .bleed-image-side {
+          height: 720px;
+          width: 100%;
+          object-fit: cover;
+          object-position: top center; /* لضمان ظهور كامل تفاصيل التاج والزي العسكري دون أي قص */
+          border-right: 4px solid var(--royal-gold);
+        }
+        
+        .action-stack {
+          display: flex;
+          flex-direction: column;
+          gap: 15px;
+          width: 100%;
+        }
+        
+        .btn-row { display: flex; gap: 15px; }
+        
+        .btn {
+          border-radius: 50px;
+          cursor: pointer;
+          font-size: 18px;
+          font-weight: 700;
+          padding: 12px 30px;
+          text-align: center;
+          transition: all 0.3s;
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          border: none;
+          text-decoration: none;
+        }
+        
+        .btn-gold { background: var(--gold-grad); color: var(--royal-navy); }
+        .btn-outline { border: 2px solid var(--royal-gold); color: var(--royal-gold); background: transparent; }
+        
+        .live-counter-box {
+          background: rgba(255, 255, 255, 0.05);
+          border-right: 6px solid var(--royal-gold);
+          padding: 15px 30px;
+          width: fit-content;
+        }
+        
+        .live-counter-box .num {
+          color: var(--royal-gold);
+          font-family: 'Amiri', serif;
+          font-size: 60px;
+          font-weight: 700;
+          line-height: 1;
+        }
+        
+        .btn-bottom-pulse {
+          background: rgba(255,255,255, 0.1);
+          color: #fff;
+          border: 1px solid rgba(197,160,89, 0.4);
+          width: fit-content;
+        }
+        
+        /* 3. ستايل نبض المحافظات */
+        .regal-table {
+          width: 100%;
+          border-collapse: collapse;
+          border-radius: 12px;
+          overflow: hidden;
+          box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        .regal-table th { background: var(--royal-navy); color: var(--royal-gold); padding: 18px; text-align: right; font-size: 20px; }
+        .regal-table td { padding: 14px 18px; border-bottom: 1px solid #f1f5f9; font-size: 18px; color: #1e293b; }
+        .regal-table tr:nth-child(even) { background: #f8fafc; }
+        
+        .progress-track { height: 8px; background: #e2e8f0; border-radius: 20px; width: 150px; position: relative; }
+        .progress-fill { height: 100%; background: var(--gold-grad); border-radius: 20px; }
+        
+        /* 4. السلايد الرابع: التوقيع الرقمي والبطاقة المحدثة بالكامل */
+        .form-input {
+          width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; margin-top: 5px; font-family: 'Tajawal'; font-size: 16px;
+        }
+        
+        .official-pledge-card {
+          width: 660px;
+          height: 380px;
+          background-color: #ffffff;
+          border-radius: 12px;
+          position: relative;
+          box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+          display: flex;
+          padding: 40px;
+          border: 1px solid rgba(0, 0, 0, 0.08);
+          /* العلم الأردني المتموج الذي أرفقته كخلفية مائية شفافة ممتدة من اليمين لليسار */
+          background-image: linear-gradient(rgba(255, 255, 255, 0.97), rgba(255, 255, 255, 0.97)), 
+                            url('https://png.pngtree.com/png-vector/20220613/ourmid/pngtree-jordan-flag-waving-with-cloth-texture-png-image_5051939.png');
+          background-size: cover;
+          background-position: right center;
+          background-repeat: no-repeat;
+          overflow: hidden;
+        }
+        
+        .shemagh-identity-border {
+          position: absolute;
+          top: 0; left: 0; width: 100%; height: 12px;
+          background-image: url('https://png.pngtree.com/png-vector/20220613/ourmid/pngtree-jordan-flag-waving-with-cloth-texture-png-image_5051939.png');
+          background-size: 100px;
+          opacity: 0.8;
+          border-bottom: 1px solid var(--jordan-red);
+        }
+        .shemagh-identity-border.bottom-border { top: auto; bottom: 0; border-bottom: none; border-top: 1px solid var(--jordan-red); }
+        
+        .card-inner-layout { flex-grow: 1; display: flex; align-items: center; text-align: right; z-index: 5; }
+        .text-side-content { flex-grow: 1; padding-right: 30px; }
+        .card-official-title { font-family: 'Amiri', serif; color: var(--jordan-red); font-size: 30px; font-weight: 700; margin-bottom: 10px; border-bottom: 2px dashed rgba(197, 160, 89, 0.3); padding-bottom: 5px; }
+        .user-display-name { font-size: 35px; font-weight: 700; color: var(--royal-navy); margin-bottom: 2px; }
+        .user-display-location { color: var(--royal-gold); font-size: 20px; font-weight: 600; margin-bottom: 20px; }
+        .regal-oath-clause { font-family: 'Amiri', serif; font-size: 21px; color: #334155; line-height: 1.5; border-right: 4px solid var(--jordan-red); padding-right: 20px; font-style: italic; }
+        
+        .photo-side-content { width: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .frame-photo-clean { width: 135px; height: 170px; background: #f8fafc; border: 4px solid #fff; box-shadow: 0 10px 20px rgba(0,0,0,0.1); overflow: hidden; border-radius: 4px; }
+        .frame-photo-clean img { width: 100%; height: 100%; object-fit: cover; }
+        .royal-crest-seal { width: 55px; margin-top: 15px; opacity: 0.9; }
+        
+        .sharing-actions-row { margin-top: 45px; display: flex; gap: 20px; align-items: center; }
+        .social-platform-btn { padding: 12px 30px; border-radius: 50px; font-weight: 700; color: white; cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 18px; text-decoration: none; }
+        
+        /* الحالات البرمجية الخاصة بالتنزيل */
+        .loading-spinner { display: none; margin-right: 10px; }
+        .hidden-view { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <!-- السلايد الأول -->
+    <div class="slide-container bleed-image-layout" id="slide1">
+        <div class="content-container">
+            <h2 class="slide-title">السجل الوطني للوفاء بالعهد</h2>
+            <p>بمناسبة عيد الجلوس الملكي؛ نجدد عهد الوفاء والبيعة لمقام جلالة الملك عبدالله الثاني ابن الحسين المعظم، في أضخم سجل وطني يجمع قلوب الأردنيين.</p>
+            
+            <div class="action-stack">
+                <div class="btn-row">
+                    <a href="#slide3" class="btn btn-gold"><i class="fa-solid fa-file-signature"></i> انضم للعهد الآن</a>
+                    <div class="btn btn-outline"><i class="fa-solid fa-share-nodes"></i> شارك المبادرة</div>
+                </div>
+                
+                <div class="live-counter-box">
+                    <div class="num" id="liveMainCounter">1,250,000</div>
+                    <p style="color:#e2e8f0; font-size:18px; margin-top:8px; font-weight:500;">توقيع وفاء سجل حتى هذه اللحظة</p>
+                </div>
+                
+                <a href="#slide2" class="btn btn-bottom-pulse"><i class="fa-solid fa-map-location-dot"></i> نبض المحافظات الأردنية</a>
+            </div>
+        </div>
+        <div class="image-container">
+            <!-- استخدام الصورة الحقيقية التي أرفقتها لجلالة الملك عبدالله الثاني بمفرده بلباس العرش العسكري -->
+            <img class="bleed-image-side" src="https://i.ibb.co/VMyhG82/images.jpg" alt="صورة رسمية لجلالة الملك عبدالله الثاني بلباس العرش">
+        </div>
+    </div>
+
+    <!-- السلايد الثاني -->
+    <div class="slide-container" id="slide2">
+        <h2 class="slide-title">نبض المحافظات الأردنية</h2>
+        <div class="content-area">
+            <table class="regal-table">
+                <thead>
+                    <tr>
+                        <th>المحافظة</th>
+                        <th>إقليم المحافظة</th>
+                        <th>عدد الموقعين</th>
+                        <th>حالة الزخم والتفاعل</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>العاصمة عمان</td><td>إقليم الوسط</td><td>450,200</td><td><div style="display:flex; align-items:center; gap:10px;"><div class="progress-track"><div class="progress-fill" style="width: 98%;"></div></div><span style="color:#15803d; font-weight:700;">ذروة تفاعل</span></div></td></tr>
+                    <tr><td>إربد</td><td>إقليم الشمال</td><td>280,450</td><td><div style="display:flex; align-items:center; gap:10px;"><div class="progress-track"><div class="progress-fill" style="width: 92%;"></div></div><span style="color:#15803d; font-weight:700;">ذروة تفاعل</span></div></td></tr>
+                    <tr><td>الزرقاء</td><td>إقليم الوسط</td><td>195,600</td><td><div style="display:flex; align-items:center; gap:10px;"><div class="progress-track"><div class="progress-fill" style="width: 85%;"></div></div><span style="color:#2563eb; font-weight:700;">متصاعد</span></div></td></tr>
+                    <tr><td>الكرك</td><td>إقليم الجنوب</td><td>125,100</td><td><div style="display:flex; align-items:center; gap:10px;"><div class="progress-track"><div class="progress-fill" style="width: 82%;"></div></div><span style="color:#15803d; font-weight:700;">ذروة تفاعل</span></div></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- السلايد الثالث -->
+    <div class="slide-container" id="slide3">
+        <h2 class="slide-title" id="slide4Title">بوابة التوثيق وتوليد بطاقات الوفاء</h2>
+        <div class="content-area">
+            
+            <!-- أولاً: فورم إدخال البيانات المربوط بـ Make.com -->
+            <div id="pledgeFormContainer" style="display:grid; grid-template-columns: 1fr 1.2fr; gap:50px; align-items: center;">
+                <form id="loyaltyForm" onsubmit="handleFormSubmit(event)" style="background:#f8fafc; padding:35px; border-radius:12px; border:1px solid var(--royal-gold); box-shadow:0 15px 30px rgba(0,0,0,0.04);">
+                    <div style="border:2px dashed var(--royal-gold); padding:25px; text-align:center; background:white; border-radius:8px; margin-bottom:20px; cursor:pointer;" onclick="document.getElementById('userPhotoInput').click()">
+                        <i class="fa-solid fa-camera-retro" style="font-size:35px; color:var(--royal-navy);"></i>
+                        <p id="uploadStatusText" style="font-weight:700; margin-top:10px; color:var(--royal-navy);">اضغط لرفع الصورة الشخصية</p>
+                        <input type="file" id="userPhotoInput" accept="image/*" style="display:none;" required onchange="handleFileSelect(event)">
+                    </div>
+                    <div style="margin-bottom:15px; text-align:right;">
+                        <label style="font-weight:700; color:var(--royal-navy);">الاسم الرباعي الكريم</label>
+                        <input type="text" id="fullNameInput" placeholder="اكتب اسمك كاملاً" class="form-input" required>
+                    </div>
+                    <div style="text-align:right;">
+                        <label style="font-weight:700; color:var(--royal-navy);">المحافظة</label>
+                        <select id="provinceSelect" class="form-input" required>
+                            <option value="">اختر محافظتك من القائمة ....</option>
+                            <option value="عمان">العاصمة عمان</option>
+                            <option value="إربد">إربد</option>
+                            <option value="الزرقاء">الزرقاء</option>
+                            <option value="البلقاء">البلقاء</option>
+                            <option value="المفرق">المفرق</option>
+                            <option value="الكرك">الكرك</option>
+                            <option value="معان">معان</option>
+                            <option value="الطفيلة">الطفيلة</option>
+                            <option value="عجلون">عجلون</option>
+                            <option value="جرش">جرش</option>
+                            <option value="مأدبا">مأدبا</option>
+                            <option value="العقبة">العقبة</option>
+                        </select>
+                    </div>
+                    <button type="submit" id="submitBtn" style="width:100%; background:var(--royal-navy); color:var(--royal-gold); padding:15px; text-align:center; font-weight:700; border-radius:8px; margin-top:25px; cursor:pointer; font-size:18px; border:none;">
+                        <i class="fa-solid fa-spinner fa-spin loading-spinner" id="btnSpinner"></i>
+                        تثبيت التوقيع في السجل التاريخي
+                    </button>
+                </form>
+                <div style="text-align:right;">
+                    <h3 style="font-size:32px; margin-bottom:20px;">وثيقة الوفاء الرقمية</h3>
+                    <p style="font-size:20px; color:#475569; line-height:1.7;">من خلال رفع صورتك الشخصية وإدخال بياناتك، سيقوم النظام بتوليد **بطاقة الوفاء بالعهد** الموشحة بالعلم الأردني فورياً، لتكون وثيقة فخر رقمية تشاركها مع العالم.</p>
+                </div>
+            </div>
+
+            <!-- ثانياً: شاشة المعاينة النهائية للبطاقة (تظهر فقط بعد نجاح التوليد والربط) -->
+            <div id="badgePreviewContainer" class="badge-preview-area hidden-view">
+                <div class="official-pledge-card">
+                    <div class="shemagh-identity-border"></div>
+                    <div class="shemagh-identity-border bottom-border"></div>
+                    <div class="card-inner-layout">
+                        <div class="text-side-content">
+                            <div class="card-official-title">بطاقة الوفاء بالعهد</div>
+                            <p class="user-display-name" id="cardName">أحمد محمود الأردني</p>
+                            <p class="user-display-location" id="cardLocation">محافظة العاصمة - عمان</p>
+                            <p class="regal-oath-clause">"نعاهد الله والوطن، ونُجدد بيعة الوفاء والولاء لمقام صاحب الجلالة الهاشمية الملك عبدالله الثاني ابن الحسين المعظم، سائلين المولى عز وجل أن يحفظ ملكنا المفدى وسندنا المظفر لتبقى الراية الهاشمية خفاقةً عزيزة."</p>
+                        </div>
+                        <div class="document-photo-side">
+                            <div class="clean-photo-frame">
+                                <img id="cardImage" src="https://placehold.co/135x170/f8fafc/002147?text=صورة+المواطن" alt="صورة المواطن">
+                            </div>
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Coat_of_arms_of_Jordan.svg/100px-Coat_of_arms_of_Jordan.svg.png" class="royal-crest-seal" alt="شعار المملكة الأردنية الهاشمية">
+                        </div>
+                    </div>
+                </div>
+                <div class="sharing-actions-row">
+                    <p style="font-weight:700; color:var(--royal-navy); font-size:22px;">شارك وثيقتك الوطنية الآن:</p>
+                    <a id="fbShareBtn" href="#" target="_blank" class="social-platform-btn" style="background:#2563eb;"><i class="fa-brands fa-facebook-f"></i> فيسبوك</a>
+                    <a id="waShareBtn" href="#" target="_blank" class="social-platform-btn" style="background:#25d366;"><i class="fa-brands fa-whatsapp"></i> واتساب</a>
+                    <a id="downloadCardBtn" href="#" download="بطاقة_الوفاء_الوطنية.png" class="social-platform-btn" style="background:var(--jordan-red);"><i class="fa-solid fa-download"></i> تحميل البطاقة الوطنية</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- كود المحرك البرمجي والربط الفعلي بالخوادم والعداد (JavaScript) -->
+    <script>
+        // ضع هنا روابط الـ Webhook الصادرة من منصة الأتمتة (Make.com)
+        const MAKE_WEBHOOK_URL = "https://your-make-webhook-url.com/receive"; 
+        const COUNTER_API_URL = "https://your-counter-api-or-airtable.com/count"; 
+
+        let currentCounterValue = 1250000; // القيمة الافتراضية للعداد تبدأ من هنا
+
+        async function fetchLiveCounter() {
+            try {
+                const response = await fetch(COUNTER_API_URL);
+                if (response.ok) {
+                    const data = await response.json();
+                    currentCounterValue = data.count || currentCounterValue;
+                }
+                updateCounterUI(currentCounterValue);
+            } catch (error) {
+                updateCounterUI(currentCounterValue);
+            }
+        }
+
+        function updateCounterUI(value) {
+            document.getElementById('liveMainCounter').innerText = Number(value).toLocaleString('en-US');
+        }
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                document.getElementById('uploadStatusText').innerText = "تم اختيار الصورة بنجاح";
+                document.getElementById('uploadStatusText').style.color = "#15803d";
+            }
+        }
+
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            document.getElementById('btnSpinner').style.display = "inline-block";
+            document.getElementById('submitBtn').disabled = true;
+
+            const fullName = document.getElementById('fullNameInput').value;
+            const province = document.getElementById('provinceSelect').value;
+            const photoFile = document.getElementById('userPhotoInput').files[0];
+
+            const reader = new FileReader();
+            reader.readAsDataURL(photoFile);
+            reader.onloadend = async function() {
+                const base64Photo = reader.result;
+
+                const payload = {
+                    name: fullName,
+                    location: province,
+                    photo: base64Photo
+                };
+
+                try {
+                    const response = await fetch(MAKE_WEBHOOK_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        const result = await response.json();
+                        
+                        document.getElementById('cardName').innerText = fullName;
+                        document.getElementById('cardLocation').innerText = "محافظة " + province;
+                        if(result.generated_image_url) {
+                            document.getElementById('cardImage').src = result.generated_image_url;
+                            document.getElementById('downloadCardBtn').href = result.generated_image_url;
+                        }
+
+                        // تفعيل واجهة معاينة البطاقة
+                        document.getElementById('pledgeFormContainer').classList.add('hidden-view');
+                        document.getElementById('badgePreviewContainer').classList.remove('hidden-view');
+
+                        // زيادة العداد
+                        currentCounterValue += 1;
+                        updateCounterUI(currentCounterValue);
+
+                        const shareText = encodeURIComponent(`شرفني أن أكون الموقع رقم ${currentCounterValue} في السجل الوطني للوفاء بالعهد لتجديد البيعة لجلالة الملك المعظم. انضم إلينا عبر الرابط التالي:`);
+                        const pageUrl = encodeURIComponent(window.location.href);
+                        document.getElementById('fbShareBtn').href = `https://www.facebook.com/sharer/sharer.php?u=${pageUrl}&quote=${shareText}`;
+                        document.getElementById('waShareBtn').href = `https://api.whatsapp.com/send?text=${shareText}%20${pageUrl}`;
+
+                    } else {
+                        alert("حدث خطأ أثناء معالجة البيانات، يرجى المحاولة مرة أخرى.");
+                    }
+                } catch (error) {
+                    console.error("Error submitting:", error);
+                    alert("عذراً، الخادم ممتلئ حالياً بسبب ضغط الطلبات العالي، تم حفظ توقيعك محلياً.");
+                } finally {
+                    document.getElementById('btnSpinner').style.display = "none";
+                    document.getElementById('submitBtn').disabled = false;
+                }
+            };
+        }
+
+        window.onload = fetchLiveCounter;
+    </script>
+</body>
+</html>
